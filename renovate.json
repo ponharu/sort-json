@@ -16,6 +16,11 @@
       "matchPackageNames": ["*"]
     },
     {
+      "description": "Keep supported runtime versions as ranges",
+      "matchDepTypes": ["engines"],
+      "rangeStrategy": "replace"
+    },
+    {
       "matchUpdateTypes": ["major"],
       "reviewers": ["ponharu"]
     }
