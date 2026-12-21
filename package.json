@@ -67,7 +67,7 @@
     "@types/node": "26.6.11",
     "lefthook": "2.2.4",
     "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
+    "oxlint": "1.98.0",
     "typescript": "7.0.2"
   },
   "packageManager": "bun@1.4.5"
