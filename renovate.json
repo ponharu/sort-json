@@ -1,43 +1,54 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "dependencyDashboardAutoclose": true,
   "extends": [
     "config:recommended",
-    ":dependencyDashboard",
-    ":approveMajorUpdates",
+    "group:allNonMajor",
     ":semanticCommits",
     "helpers:pinGitHubActionDigests"
   ],
+  "dependencyDashboard": {
+    "autoclose": true
+  },
   "labels": ["dependencies"],
+  "timezone": "Asia/Tokyo",
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "minimumReleaseAgeBehaviour": "timestamp-required",
+  "platformAutomerge": true,
+  "automergeType": "pr",
+  "separateMultipleMajor": true,
   "packageRules": [
     {
+      "automerge": true,
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
       "automerge": false,
-      "description": "Require manual review before merging dependency updates",
-      "matchPackageNames": ["*"]
+      "groupName": null,
+      "matchUpdateTypes": ["major"],
+      "reviewers": ["ponharu"]
     },
     {
       "description": "Keep supported runtime versions as ranges",
       "matchDepTypes": ["engines"],
       "rangeStrategy": "replace"
-    },
-    {
-      "matchUpdateTypes": ["major"],
-      "reviewers": ["ponharu"]
     }
   ],
-  "rangeStrategy": "pin",
-  "schedule": ["after 10pm every weekday", "before 3am every weekday"],
-  "separateMultipleMajor": true,
-  "timezone": "Asia/Tokyo",
-  "minimumReleaseAge": "7 days",
   "vulnerabilityAlerts": {
     "automerge": false,
-    "dependencyDashboardApproval": false,
     "enabled": true,
-    "minimumReleaseAge": "0 days"
+    "groupName": null,
+    "minimumReleaseAge": "0 days",
+    "prCreation": "immediate",
+    "reviewers": ["ponharu"],
+    "schedule": []
   },
   "lockFileMaintenance": {
+    "automerge": true,
     "enabled": true,
+    "minimumReleaseAge": null,
     "schedule": ["before 4am on monday"]
-  }
+  },
+  "rangeStrategy": "pin",
+  "schedule": ["after 10pm every weekday", "before 3am every weekday"]
 }
