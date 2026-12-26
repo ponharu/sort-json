@@ -19,14 +19,14 @@
   "separateMultipleMajor": true,
   "packageRules": [
     {
-      "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true
+      "automerge": true,
+      "matchUpdateTypes": ["minor", "patch"]
     },
     {
-      "matchUpdateTypes": ["major"],
+      "automerge": false,
       "groupName": null,
-      "reviewers": ["ponharu"],
-      "automerge": false
+      "matchUpdateTypes": ["major"],
+      "reviewers": ["ponharu"]
     },
     {
       "description": "Keep supported runtime versions as ranges",
@@ -35,19 +35,19 @@
     }
   ],
   "vulnerabilityAlerts": {
+    "automerge": false,
     "enabled": true,
-    "minimumReleaseAge": "0 days",
-    "schedule": [],
     "groupName": null,
+    "minimumReleaseAge": "0 days",
     "prCreation": "immediate",
     "reviewers": ["ponharu"],
-    "automerge": false
+    "schedule": []
   },
   "lockFileMaintenance": {
+    "automerge": true,
     "enabled": true,
-    "schedule": ["before 4am on monday"],
     "minimumReleaseAge": null,
-    "automerge": true
+    "schedule": ["before 4am on monday"]
   },
   "rangeStrategy": "pin",
   "schedule": ["after 10pm every weekday", "before 3am every weekday"]
