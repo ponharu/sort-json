@@ -16,7 +16,7 @@
   "minimumReleaseAgeBehaviour": "timestamp-required",
   "platformAutomerge": true,
   "automergeType": "pr",
-  "separateMultipleMajor": true,
+  "separateMultipleMajor": false,
   "packageRules": [
     {
       "automerge": true,
@@ -24,7 +24,8 @@
     },
     {
       "automerge": false,
-      "groupName": null,
+      "groupName": "all major dependencies",
+      "groupSlug": "all-major",
       "matchUpdateTypes": ["major"],
       "reviewers": ["ponharu"]
     },
@@ -47,8 +48,8 @@
     "automerge": true,
     "enabled": true,
     "minimumReleaseAge": null,
-    "schedule": ["before 4am on monday"]
+    "schedule": ["* 9-11 * * 5"]
   },
   "rangeStrategy": "pin",
-  "schedule": ["* 0-5 * * *"]
+  "schedule": ["* 9-11 * * 5"]
 }
